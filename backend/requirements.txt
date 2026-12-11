@@ -1,0 +1,22 @@
+# Tested with Python 3.12 / 3.13 (needs >= 3.11)
+# Lower bounds = versions this code was tested with; upper bounds = next major version.
+
+# --- Agent loop ---
+langgraph>=1.3.2,<2
+langchain-core>=1.9.4,<2
+langchain-openai>=1.8.8,<2        # used when LLM_PROVIDER=openai
+langchain-anthropic>=1.9.0,<2     # used when LLM_PROVIDER=anthropic
+
+# --- SQL parsing / safety guard ---
+sqlglot>=30.40.0,<31              # pinned to one major: its AST classes change between majors
+
+# --- API ---
+fastapi>=0.167.0,<1
+uvicorn[standard]>=0.54.0,<1
+pydantic>=2.13.5,<3
+pydantic-settings>=2.16.4,<3
+PyYAML>=6.0.3,<7
+
+# --- Tests (pytest + FastAPI TestClient) ---
+pytest>=9.1.1,<10
+httpx>=0.29.0,<1
