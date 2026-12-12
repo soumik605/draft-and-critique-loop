@@ -58,6 +58,7 @@ def create_app(settings: Settings | None = None, llm=None) -> FastAPI:
         app.state.graph = build_graph(llm or make_llm(s), s)  # built once, reused per request
         app.state.limiter = RateLimiter(s.rate_limit_per_min)
         app.state.spend = SpendGuard(s.daily_spend_cap_usd)
+        print("🚀 ~ lifespan ~ app.state:", app.state.graph)
         yield
 
     app = FastAPI(title="NL→SQL draft-and-critique loop", lifespan=lifespan)

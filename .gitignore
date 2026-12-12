@@ -1,1 +1,24 @@
-.venv
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Generated data (rebuild with: python backend/seed_db.py)
+backend/data/
+*.db
+*.sqlite3
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
