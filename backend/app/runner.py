@@ -43,15 +43,6 @@ async def run_streaming(graph, question: str, max_rounds: int, budget_usd: float
     yield {"type": "run_finished", **result}
 
 
-async def run_blocking(graph, question: str, max_rounds: int, budget_usd: float, timeout_s: float) -> dict:
-    """Same code path as streaming; only the final result is kept."""
-    final: dict = {}
-    async for event in run_streaming(graph, question, max_rounds, budget_usd, timeout_s):
-        if event["type"] == "run_finished":
-            final = {k: v for k, v in event.items() if k != "type"}
-    return final
-
-
 def node_event(node: str, update: dict) -> dict | None:
     if node == "generate":
         return {"type": "draft_ready", "round": update["round"], "sql": update["draft"],

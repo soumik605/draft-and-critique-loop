@@ -1,4 +1,4 @@
-"""HTTP API: POST /solve, POST /solve/stream (SSE), GET /health, GET /examples.
+"""HTTP API: POST /solve/stream (SSE), GET /health, GET /examples.
 
 Run locally (from backend/):  uvicorn app.main:app --reload --port 8000
 """
@@ -10,13 +10,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from .api_models import SolveRequest, SolveResponse
+from .api_models import SolveRequest
 from .config import Settings, get_settings
 from .db import Database
 from .graph import build_graph
 from .limits import RateLimiter, SpendGuard, clamp
 from .llm import make_llm
-from .runner import run_blocking, run_streaming
+from .runner import run_streaming
 
 EXAMPLES = [
     {"question": "How many customers are in Germany?", "kind": "easy"},
@@ -67,16 +67,6 @@ def health(request: Request):
 @app.get("/examples")
 def examples():
     return EXAMPLES
-
-
-@app.post("/solve", response_model=SolveResponse)
-async def solve(req: SolveRequest, request: Request):
-    admit(request)
-    s: Settings = request.app.state.settings
-    max_rounds, budget = clamp(req.max_rounds, req.budget_usd, s)
-    result = await run_blocking(request.app.state.graph, req.question, max_rounds, budget, s.run_timeout_s)
-    request.app.state.spend.add(result.get("cost_usd", 0.0))
-    return result
 
 
 @app.post("/solve/stream")
