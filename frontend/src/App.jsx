@@ -26,7 +26,7 @@ function applyEvent(rounds, e) {
     if (r.round !== e.round) return r;
     switch (e.type) {
       case "draft_ready":
-        return { ...r, sql: e.sql, rationale: e.rationale };
+        return { ...r, sql: e.sql };
       case "exec_started":
         return { ...r, phase: "running" };
       case "exec_result":
