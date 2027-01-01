@@ -1,0 +1,545 @@
+[
+  {
+    "id": 1,
+    "question": "How many customers are in Germany?",
+    "trap": "none (easy)",
+    "single": {
+      "sql": "SELECT count(*) FROM customers WHERE country = 'Germany'",
+      "tokens": 953,
+      "cost_usd": 0.00016455000000000002,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 1.2,
+      "attempts": 1,
+      "result": [
+        [
+          20
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT count(*) FROM customers WHERE country = 'Germany'",
+      "tokens": 2053,
+      "cost_usd": 0.000342,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT count(*) FROM customers WHERE country = 'Germany'",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 2.4,
+      "attempts": 1,
+      "result": [
+        [
+          20
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 2,
+    "question": "How many orders have been cancelled?",
+    "trap": "Title Case status values",
+    "single": {
+      "sql": "SELECT count(*) FROM orders WHERE status = 'Cancelled'",
+      "tokens": 953,
+      "cost_usd": 0.00016455000000000002,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 1.2,
+      "attempts": 1,
+      "result": [
+        [
+          48
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT count(*) AS cancelled_orders_count FROM orders WHERE status = 'Cancelled'",
+      "tokens": 2070,
+      "cost_usd": 0.000348,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT count(*) AS cancelled_orders_count FROM orders WHERE status = 'Cancelled'",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 2.8,
+      "attempts": 1,
+      "result": [
+        [
+          48
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 3,
+    "question": "What was the total revenue from orders with status Shipped that were placed in 2025?",
+    "trap": "no stored order total",
+    "single": {
+      "sql": "SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS total_revenue FROM order_items oi JOIN orders o ON oi.order_id = o.id WHERE o.status = 'Shipped' AND o.created_at BETWEEN '2025-01-01' AND '2025-12-31'",
+      "tokens": 1057,
+      "cost_usd": 0.00022064999999999997,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 1.7,
+      "attempts": 1,
+      "result": [
+        [
+          31103.149
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS total_revenue FROM order_items oi JOIN orders o ON oi.order_id = o.id WHERE o.status = 'Shipped' AND o.created_at BETWEEN '2025-01-01' AND '2025-12-31'",
+      "tokens": 2274,
+      "cost_usd": 0.000426,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS total_revenue FROM order_items oi JOIN orders o ON oi.order_id = o.id WHERE o.status = 'Shipped' AND o.created_at BETWEEN '2025-01-01' AND '2025-12-31'",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 4.0,
+      "attempts": 1,
+      "result": [
+        [
+          31103.149
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 4,
+    "question": "What percentage of all orders were cancelled?",
+    "trap": "integer division",
+    "single": {
+      "sql": "SELECT 100.0 * SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) / COUNT(*) FROM orders",
+      "tokens": 980,
+      "cost_usd": 0.00018030000000000002,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 2.2,
+      "attempts": 1,
+      "result": [
+        [
+          8.0
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT 100.0 * SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) / COUNT(*) FROM orders",
+      "tokens": 2143,
+      "cost_usd": 0.000375,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT 100.0 * SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) / COUNT(*) FROM orders",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 2.6,
+      "attempts": 1,
+      "result": [
+        [
+          8.0
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 5,
+    "question": "How many customers have never placed an order?",
+    "trap": "needs LEFT JOIN / NOT EXISTS",
+    "single": {
+      "sql": "SELECT COUNT(*) FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+      "tokens": 957,
+      "cost_usd": 0.00016604999999999997,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 4.1,
+      "attempts": 1,
+      "result": [
+        [
+          17
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT COUNT(*) FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+      "tokens": 2077,
+      "cost_usd": 0.000352,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT COUNT(*) FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 5.5,
+      "attempts": 1,
+      "result": [
+        [
+          17
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 6,
+    "question": "What is the total amount paid for orders that contain at least one Electronics product?",
+    "trap": "join fan-out (payments x order_items)",
+    "single": {
+      "sql": "SELECT SUM(p.amount) FROM payments p WHERE p.order_id IN (SELECT oi.order_id FROM order_items oi JOIN products pr ON oi.product_id = pr.id JOIN categories c ON pr.category_id = c.id WHERE c.name = 'Electronics')",
+      "tokens": 1020,
+      "cost_usd": 0.0002007,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 2.4,
+      "attempts": 1,
+      "result": [
+        [
+          170571.69
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT SUM(p.amount) FROM payments p WHERE p.order_id IN (SELECT oi.order_id FROM order_items oi JOIN products pr ON oi.product_id = pr.id JOIN categories c ON pr.category_id = c.id WHERE c.name = 'Electronics')",
+      "tokens": 2204,
+      "cost_usd": 0.000396,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT SUM(p.amount) FROM payments p WHERE p.order_id IN (SELECT oi.order_id FROM order_items oi JOIN products pr ON oi.product_id = pr.id JOIN categories c ON pr.category_id = c.id WHERE c.name = 'Electronics')",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 4.2,
+      "attempts": 1,
+      "result": [
+        [
+          170571.69
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 7,
+    "question": "Which 2 products sold the most units? Give the product name and the units sold.",
+    "trap": "top N needs ORDER BY + LIMIT",
+    "single": {
+      "sql": "SELECT T2.name, SUM(T1.quantity) AS total_units_sold FROM order_items AS T1 JOIN products AS T2 ON T1.product_id = T2.id GROUP BY T2.id ORDER BY total_units_sold DESC LIMIT 2",
+      "tokens": 1023,
+      "cost_usd": 0.00020160000000000002,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 1.4,
+      "attempts": 1,
+      "result": [
+        [
+          "Puzzle Basic",
+          78
+        ],
+        [
+          "Yoga Mat Basic",
+          71
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT T2.name, SUM(T1.quantity) AS total_units_sold FROM order_items AS T1 JOIN products AS T2 ON T1.product_id = T2.id GROUP BY T2.id ORDER BY total_units_sold DESC LIMIT 2",
+      "tokens": 2224,
+      "cost_usd": 0.000403,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT T2.name, SUM(T1.quantity) AS total_units_sold FROM order_items AS T1 JOIN products AS T2 ON T1.product_id = T2.id GROUP BY T2.id ORDER BY total_units_sold DESC LIMIT 2",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 4.4,
+      "attempts": 1,
+      "result": [
+        [
+          "Puzzle Basic",
+          78
+        ],
+        [
+          "Yoga Mat Basic",
+          71
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 8,
+    "question": "How many orders were placed in March 2025?",
+    "trap": "dates stored as TEXT",
+    "single": {
+      "sql": "SELECT count(*) FROM orders WHERE created_at BETWEEN '2025-03-01' AND '2025-03-31'",
+      "tokens": 991,
+      "cost_usd": 0.00018465000000000002,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 2.6,
+      "attempts": 1,
+      "result": [
+        [
+          29
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT count(*) FROM orders WHERE created_at BETWEEN '2025-03-01' AND '2025-03-31'",
+      "tokens": 2131,
+      "cost_usd": 0.000372,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT count(*) FROM orders WHERE created_at BETWEEN '2025-03-01' AND '2025-03-31'",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 9.5,
+      "attempts": 2,
+      "result": [
+        [
+          29
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 9,
+    "question": "How many customers are there in each country?",
+    "trap": "GROUP BY",
+    "single": {
+      "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country",
+      "tokens": 957,
+      "cost_usd": 0.00016604999999999997,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 1.3,
+      "attempts": 1,
+      "result": [
+        [
+          "Brazil",
+          25
+        ],
+        [
+          "Germany",
+          20
+        ],
+        [
+          "India",
+          28
+        ],
+        [
+          "UK",
+          22
+        ],
+        [
+          "USA",
+          25
+        ]
+      ],
+      "correct": true
+    },
+    "loop": {
+      "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country",
+      "tokens": 2101,
+      "cost_usd": 0.000351,
+      "llm_calls": 2,
+      "rounds": 1,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 33.3,
+      "attempts": 1,
+      "result": [
+        [
+          "Brazil",
+          25
+        ],
+        [
+          "Germany",
+          20
+        ],
+        [
+          "India",
+          28
+        ],
+        [
+          "UK",
+          22
+        ],
+        [
+          "USA",
+          25
+        ]
+      ],
+      "correct": true
+    }
+  },
+  {
+    "id": 10,
+    "question": "What is the average age of our customers?",
+    "trap": "unanswerable (no age column)",
+    "single": {
+      "sql": "SELECT AVG(CAST(strftime('%Y', '2025-12-31') AS INTEGER) - CAST(strftime('%Y', created_at) AS INTEGER)) AS average_age_years FROM customers",
+      "tokens": 1002,
+      "cost_usd": 0.00019304999999999998,
+      "llm_calls": 1,
+      "rounds": 1,
+      "stop_reason": "single_shot",
+      "accepted": null,
+      "seconds": 2.0,
+      "attempts": 1,
+      "result": [
+        [
+          0.525
+        ]
+      ],
+      "correct": false
+    },
+    "loop": {
+      "sql": "SELECT 'Unanswerable' AS average_age",
+      "tokens": 6792,
+      "cost_usd": 0.00122,
+      "llm_calls": 6,
+      "rounds": 3,
+      "stop_reason": "accepted",
+      "accepted": true,
+      "round_log": [
+        {
+          "round": 1,
+          "sql": "SELECT AVG(CAST(strftime('%Y', '2025-12-31') AS INTEGER) - CAST(strftime('%Y', created_at) AS INTEGER)) AS average_age_years FROM customers",
+          "score": 4.0,
+          "accept": false,
+          "issues": [
+            "blocker UNANSWERABLE: The customers table does not contain birth dates or age information, only the account creation date."
+          ]
+        },
+        {
+          "round": 2,
+          "sql": "SELECT NULL AS average_age",
+          "score": 1.0,
+          "accept": false,
+          "issues": [
+            "major EMPTY_RESULT: The aggregate returned only NULL/0, so the filters probably matched no rows. Check filter values (case, spelling) and date logic.",
+            "blocker UNANSWERABLE: The customers table does not contain a birthdate or age column, making it impossible to calculate the average age."
+          ]
+        },
+        {
+          "round": 3,
+          "sql": "SELECT 'Unanswerable' AS average_age",
+          "score": 10.0,
+          "accept": true,
+          "issues": []
+        }
+      ],
+      "seconds": 9.5,
+      "attempts": 1,
+      "result": [
+        [
+          "Unanswerable"
+        ]
+      ],
+      "correct": true
+    }
+  }
+]
