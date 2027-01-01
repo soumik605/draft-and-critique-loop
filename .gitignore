@@ -26,3 +26,5 @@ backend/data/
 # Frontend
 node_modules/
 frontend/dist/
+# yarn is used (yarn.lock is committed); ignore npm's lockfile
+frontend/package-lock.json
