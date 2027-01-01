@@ -12,11 +12,10 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-# Build the demo database at image build time (fixed seed, so every build has the same data).
-COPY seed_db.py .
-RUN python seed_db.py --out data/shop.db
-
 COPY app ./app
+
+# Build the demo database at image build time (fixed seed, so every build has the same data).
+RUN python -m app.seed --out data/shop.db
 
 # Run as a non-root user. The database is only read (it is opened read-only).
 RUN useradd --create-home --uid 1000 appuser

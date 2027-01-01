@@ -1,6 +1,6 @@
 """The 10 requests, each with a reference query that gives the one correct answer on data/shop.db.
 
-Questions are worded so there is exactly one right answer. Most hit one of the traps built into seed_db.py.
+Questions are worded so there is exactly one right answer. Most hit one of the traps built into app/seed.py.
 expected_sql = None marks a question the data cannot answer.
 """
 

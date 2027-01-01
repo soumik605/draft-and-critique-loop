@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/solve", "destination": "https://draft-and-critique-loop-backend.vercel.app/solve" },
+    { "source": "/solve/stream", "destination": "https://draft-and-critique-loop-backend.vercel.app/solve/stream" },
+    { "source": "/health", "destination": "https://draft-and-critique-loop-backend.vercel.app/health" },
+    { "source": "/examples", "destination": "https://draft-and-critique-loop-backend.vercel.app/examples" }
+  ]
+}

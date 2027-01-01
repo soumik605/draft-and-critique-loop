@@ -13,7 +13,7 @@ htmlcov/
 .env.*
 !.env.example
 
-# Generated data (rebuild with: python backend/seed_db.py)
+# Generated data (rebuild from backend/ with: python -m app.seed; the API also builds it if missing)
 backend/data/
 *.db
 *.sqlite3

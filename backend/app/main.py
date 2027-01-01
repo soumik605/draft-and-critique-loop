@@ -17,6 +17,7 @@ from .graph import build_graph
 from .limits import RateLimiter, SpendGuard, clamp
 from .llm import make_llm
 from .runner import run_blocking, run_streaming
+from .seed import ensure_database
 
 EXAMPLES = [
     {"question": "How many customers are in Germany?", "kind": "easy"},
@@ -30,7 +31,7 @@ EXAMPLES = [
 async def lifespan(app: FastAPI):
     s = get_settings()
     app.state.settings = s
-    app.state.db = Database(s.db_path)
+    app.state.db = Database(ensure_database(s.db_path))
     app.state.graph = build_graph(make_llm(s), app.state.db, s)  # built once, reused for every request
     app.state.limiter = RateLimiter(s.rate_limit_per_min)
     app.state.spend = SpendGuard(s.daily_spend_cap_usd)

@@ -147,7 +147,7 @@ function HealthBadge({ health }) {
   if (health.status === "offline") return <p className="badge bad">Backend offline</p>;
   return (
     <p className={`badge ${health.status === "ok" ? "" : "bad"}`}>
-      {health.status === "ok" ? `Model: ${health.model}` : "Database missing: run seed_db.py"}
+      {health.status === "ok" ? `Model: ${health.model}` : "Database unavailable"}
     </p>
   );
 }

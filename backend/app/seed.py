@@ -8,13 +8,19 @@ Traps (on purpose, so a first draft often gets them wrong):
   * some customers have no orders (needs LEFT JOIN)
   * payments + order_items joined together fan out
 
-Usage: python seed_db.py --out data/shop.db
+Usage (from backend/): python -m app.seed --out data/shop.db
+The API also builds it on startup if the file is missing (see ensure_database).
 """
 import argparse
+import logging
+import os
 import random
 import sqlite3
+import tempfile
 from datetime import date, timedelta
 from pathlib import Path
+
+log = logging.getLogger(__name__)
 
 SCHEMA = """
 CREATE TABLE categories (
@@ -150,6 +156,28 @@ def build(path: Path, seed: int = 42) -> None:
                              (pay_id, oid, rng.choice(METHODS), round(amt, 2), created.isoformat()))
     conn.commit()
     conn.close()
+
+
+def ensure_database(path: str) -> str:
+    """Return a path to the demo database, building it if the file is missing.
+
+    Hosts like Vercel deploy from git, where the generated file isn't committed, and only
+    allow writes to the temp folder: if the configured path can't be written, build it there.
+    """
+    if Path(path).exists():
+        return path
+    for target in (Path(path), Path(tempfile.gettempdir()) / "shop.db"):
+        if target.exists():
+            return str(target)
+        try:
+            partial = target.with_name(f"{target.name}.{os.getpid()}.tmp")
+            build(partial)
+            partial.replace(target)  # atomic: a reader never sees a half-built file
+            log.warning("Demo database was missing: built %s", target)
+            return str(target)
+        except (OSError, sqlite3.Error):  # read-only folder: try the next place
+            continue
+    return path  # couldn't build anywhere: /health will report db: false
 
 
 if __name__ == "__main__":
