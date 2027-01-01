@@ -1,0 +1,21 @@
+# Run everything:  docker compose up --build   then open http://localhost:8080
+# Needs backend/.env with your API key (copy backend/.env.example).
+# On a server, serve on port 80 with:  PORT=80 docker compose up -d --build
+
+services:
+  backend:
+    build: ./backend
+    env_file: backend/.env
+    restart: unless-stopped
+    # Not published: only reachable through the web container.
+    expose:
+      - "8000"
+
+  web:
+    build: ./frontend
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

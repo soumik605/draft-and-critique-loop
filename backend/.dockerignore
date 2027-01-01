@@ -1,0 +1,12 @@
+# Secrets never go into the image: compose passes them in at run time.
+.env
+.env.*
+
+# Rebuilt inside the image
+data/
+
+# Not needed to run the API
+eval/
+__pycache__/
+*.py[cod]
+.pytest_cache/
